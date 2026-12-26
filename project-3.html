@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rear Reduction Gearbox | Ziqi Wang</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Open+Sans:wght@400;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <a class="brand" href="index.html">Ziqi Wang</a>
+  <nav>
+    <a class="current" href="index.html">Projects</a>
+    <a href="about.html">About</a>
+  </nav>
+</header>
+
+<main class="narrow">
+  <a href="index.html">Back to projects</a>
+  <h1>Rear Reduction Gearbox</h1>
+  <p class="role">Stony Brook Motorsports, Baja SAE</p>
+
+  <h2>Overview</h2>
+  <p>I designed and optimized a two-stage rear reduction gearbox for a Baja off-road car, aiming for an ideal reduction ratio and a service life of more than 50 hours. Changes from the previous year's gearbox include an integrated bevel box, more aggressive gear webbing, and better-chosen gear parameters based on torsional shear data from strain gauges. All shafts, gears and bearings were analyzed in KISSsoft, and the gears and casing were checked with FEA in Ansys.</p>
+
+  <h2>Results</h2>
+  <ul>
+    <li>14% reduction in overall gearbox weight.</li>
+    <li>Placed 18th in the acceleration event, up from 40th.</li>
+    <li>Validated design decisions with a data acquisition system using strain gauges on the drive axles.</li>
+  </ul>
+
+  <!-- Click a picture to see it full size -->
+  <div class="result-photos">
+    <figure>
+      <a href="images/gearbox.jpg"><img src="images/gearbox.jpg" alt="CAD model of the closed gearbox with a splined shaft"></a>
+      <figcaption>Gearbox assembly</figcaption>
+    </figure>
+    <figure>
+      <a href="images/gearbox-inside.jpg"><img src="images/gearbox-inside.jpg" alt="CAD model of the open gearbox showing gears and bevel box"></a>
+      <figcaption>Gear train and bevel box</figcaption>
+    </figure>
+    <figure class="wide">
+      <a href="images/kisssoft-safety.png"><img src="images/kisssoft-safety.png" alt="Table of contact ratios and root, flank and scuffing safety factors"></a>
+      <figcaption>KISSsoft safety results for the input, countershaft and PTO gears</figcaption>
+    </figure>
+    <figure class="wide">
+      <a href="images/fea-deformation.jpg"><img src="images/fea-deformation.jpg" alt="Ansys total deformation plot of a gear"></a>
+      <figcaption>Static FEA of the gear body: total deformation</figcaption>
+    </figure>
+    <figure class="wide">
+      <a href="images/fea-stress.jpg"><img src="images/fea-stress.jpg" alt="Ansys von Mises stress plot of a gear"></a>
+      <figcaption>Static FEA of the gear body: equivalent (von Mises) stress</figcaption>
+    </figure>
+  </div>
+</main>
+
+<footer>© 2026 Ziqi Wang</footer>
+
+</body>
+</html>

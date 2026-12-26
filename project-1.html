@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Longitudinal Acceleration Model | Ziqi Wang</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Open+Sans:wght@400;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <a class="brand" href="index.html">Ziqi Wang</a>
+  <nav>
+    <a class="current" href="index.html">Projects</a>
+    <a href="about.html">About</a>
+  </nav>
+</header>
+
+<main class="narrow">
+  <a href="index.html">Back to projects</a>
+  <h1>Longitudinal Acceleration Model</h1>
+  <p class="role">Stony Brook Motorsports, Baja SAE</p>
+
+  <h2>Overview</h2>
+  <p>This Simulink Simscape model simulates the straight-line acceleration of a Baja SAE off-road car to predict its acceleration time 
+    and top speed. An engine torque and rpm curve drives an ideal torque source, and an ideal ratio-to-wheel-speed curve models 
+    the CVT. The car subsystem covers friction-parametrized tires, rolling resistance, longitudinal load transfer and aerodynamic
+     drag. Allows us to test the theoretical changes to the cars performance based on parameters such as weight, gearbox reduction ratio, vertical CG, drag, CVT efficiency.</p>
+
+  <div class="result-photos">
+
+    <figure class="wide">
+      <a href="images/simulink-model.png"><img src="images/simulink-model.png" alt="Block diagram linking engine, CVT, gearbox, car and data blocks"></a>
+      <figcaption>Simulink model</figcaption>
+    </figure>
+  </div>
+
+    <h2>Engine model</h2>
+    <p>
+    The engine model is made of a ideal torque source driven by a lookup table using a torque and speed engine graph. 
+    Based on the speed from the previous time step the ideal torque source will produce the equivalent torque based off the lookup table.
+    The torque and speed engine graph was obtained from the chart given only by BAJA SAE for the Kohler CH440 Engine.
+    </p>
+
+    <div class="detail-photos">
+
+    <figure>
+      <a href="images/engine-subsystem.png"><img src="images/engine-subsystem.png" alt="Block diagram of the Engine model from Matlab Simulink"></a>
+      <figcaption>Engine model</figcaption>
+    </figure>
+    </div>
+
+    <h2>CVT model</h2>
+    <p>
+    The CVT is comprised of a logic clutch, a variable ratio gearbox, and a lookup table. The logic clutch simulates the intial CVT 
+    slip and engagement allowing a difference between the intial rpm of the engine and the intials speed of the car. The variable gearbox
+    controls the output torque to the secondary shaft. It uses feedback from the vehicles speed to calculate the CVT ratio that would keep
+    the engine at full power (approximately 3000 rpm). 
+    </p>
+
+    <div class="detail-photos">
+
+    <figure>
+      <a href="images/cvt-subsystem.png"><img src="images/cvt-subsystem.png" alt="Block diagram of the CVT model from Matlab Simulink"></a>
+      <figcaption>CVT model</figcaption>
+    </figure>
+    </div>
+
+    <h2>Gearbox model</h2>
+    <p>
+    The gearbox model is the simpliest subsystem out of all them. It is comprises of three simple gear pairs, 
+    which send power to the front and rear axles. Each shaft has their inertia CAD model included. 
+    </p>
+
+    <div class="detail-photos">
+
+    <figure>
+      <a href="images/gearbox-subsystem.png"><img src="images/gearbox-subsystem.png" alt="Block diagram of the Gearbox model from Matlab Simulink"></a>
+      <figcaption>Gearbox  model</figcaption>
+    </figure>
+    </div>
+
+    <h2>Car model</h2>
+    <p>
+    The Car subsystem contains a vehicle body and 4 friction parameterised tires. The vehicle body handles all the properties of the car such as
+    the mass,  aerodynamic properties, level in inclination, windspeed, and longitudinal weight transfer. The tires handles the traction force 
+    driving the car, rolling resistance, and wheel inertia. 
+    </p>
+
+    <div class="detail-photos">
+
+    <figure>
+      <a href="images/car-subsystem.png"><img src="images/car-subsystem.png" alt="Block diagram of the Car model from Matlab Simulink"></a>
+      <figcaption>Car  model</figcaption>
+    </figure>
+    </div>
+
+  <h2>Results</h2>
+  <ul>
+    <li>Ran parameter sweeps to see how each car parameter affects acceleration. Finding CVT efficiency to be the most important factor</li>
+    <li>Ran simulations to find and validate the optimal gearbox ratio, based on acceleration time and top speed. 
+      Found our gear limited top speed to be 30.5 mph, our gear limited reduction ratio to be roughly 9, and our ideal reduction
+       ratio to be 5 around with a 5.134s 100 feet acceleration time</li>
+    <li>Validated the results against data from our data acquisition system.</li>
+  </ul>
+
+  <h2>Future Improvements</h2>
+  <ul>  
+      <li>Obtain efficiency losses from bearing and seal drag.</li>
+      <li>Obtain Dynamic efficiency loss from cvt operating conditions.</li>
+      <li>More accurate model of the engine torque and speed graph.</li>
+      <li>Better tire models using Pacejka's Magic Formula</li>
+      <li>Incorporate longitudinal pitch dynamics</li>
+  </ul>
+
+  </ul>
+  <!-- Click a picture to see it full size -->
+  <div class="result-photos">
+    <figure>
+      <a href="images/top-speed-vs-ratio.png"><img src="images/top-speed-vs-ratio.png" alt="Line chart of top speed against reduction ratio"></a>
+      <figcaption>Top speed compared to reduction ratio</figcaption>
+    </figure>
+    <figure>
+      <a href="images/accel-time-vs-ratio.png"><img src="images/accel-time-vs-ratio.png" alt="Line chart of 100 ft time against reduction ratio"></a>
+      <figcaption>100 ft acceleration time compared to reduction ratio</figcaption>
+    </figure>
+    <figure>
+      <a href="images/sensitivity.png"><img src="images/sensitivity.png" alt="Bar chart of sensitivity for each car parameter"></a>
+      <figcaption>Sensitivity of 100 ft acceleration time to key car parameters</figcaption>
+    </figure>
+    <figure>
+      <a href="images/predicted-motion.png"><img src="images/predicted-motion.png" alt="Chart of position, acceleration and velocity over time"></a>
+      <figcaption>Predicted acceleration, speed and position from the model</figcaption>
+    </figure>
+
+
+
+    
+  </div>
+</main>
+
+<footer>© 2026 Ziqi Wang</footer>
+
+</body>
+</html>

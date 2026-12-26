@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tire Stiffness Through Static Load Deflection | Ziqi Wang</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Open+Sans:wght@400;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <a class="brand" href="index.html">Ziqi Wang</a>
+  <nav>
+    <a class="current" href="index.html">Projects</a>
+    <a href="about.html">About</a>
+  </nav>
+</header>
+
+<main class="narrow">
+  <a href="index.html">Back to projects</a>
+  <h1>Tire Stiffness Through Static Load Deflection</h1>
+  <p class="role">Stony Brook Motorsports, Baja SAE</p>
+
+  <h2>Overview</h2>
+  <p>We determined tire stiffness at two tire pressures by measuring how far the tire deflected as load was applied to the car 
+    and wheel. To account for the out of plane deformation causd by the increasing camber angle from the suspension geometry,
+    we measured the camber angle at each load, using it to calculate the correct deflection. 
+    The deflection was then calculated in ImageJ, using a gauge block in the photo as the reference.
+    The car was loaded from 0 lb to 500 lb (2225 N) and a linear regression was used to calculate the tire stiffness pre and post saturation.
+  </p>
+
+  <h2>Results</h2>
+  <ul>
+    <li>4.5 psi: 20,500 N/m before saturation, 35,000 N/m after.</li>
+    <li>15 psi: 30,300 N/m before saturation, 119,000 N/m after.</li>
+  </ul>
+
+  <!-- Click a picture to see it full size -->
+  <div class="result-photos">
+    <figure>
+      <a href="images/tire-setup.jpg"><img src="images/tire-setup.jpg" alt="Camera on a low stand facing a Baja car wheel"></a>
+      <figcaption>Camera and tire setup</figcaption>
+    </figure>
+    <figure>
+      <a href="images/tire-sample.jpg"><img src="images/tire-sample.jpg" alt="Side view of a Baja tire with a gauge block below the hub"></a>
+      <figcaption>Sample image of the data taken</figcaption>
+    </figure>
+    <figure>
+      <a href="images/tire-4-5-psi.png"><img src="images/tire-4-5-psi.png" alt="Tire load against deflection at 4.5 psi, with two fitted lines"></a>
+      <figcaption>Tire stiffness at 4.5 psi</figcaption>
+    </figure>
+    <figure>
+      <a href="images/tire-15-psi.png"><img src="images/tire-15-psi.png" alt="Tire load against deflection at 15 psi, with two fitted lines"></a>
+      <figcaption>Tire stiffness at 15 psi</figcaption>
+    </figure>
+  </div>
+</main>
+
+<footer>© 2026 Ziqi Wang</footer>
+
+</body>
+</html>

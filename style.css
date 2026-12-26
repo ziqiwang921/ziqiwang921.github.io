@@ -1,0 +1,114 @@
+:root {
+  color-scheme: light dark;
+  --bar: #48463b;
+  --bg: light-dark(#f7f9fb, #282419);
+  --ink: light-dark(#292827, #e8eaf2);
+  --line: light-dark(#d9dde6, #3b3f5a);
+  --link: light-dark(#1f66c1, #8fbcff);
+  --side: 20%; /* empty border on the left and right of every page */
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.65 "Open Sans", "Segoe UI", sans-serif;
+}
+
+h1, h2, h3 { font:"Open Sans", "Segoe UI", sans-serif; }
+h1 { font-size: 34px; }
+h2 { font-size: 24px; }
+h3 { font-size: 18px; }
+p { margin: 0; }
+a { color: var(--link); }
+
+/* Top bar: name at the left edge of the content, links in the middle of the page */
+header {
+  background: var(--bar);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 4px 24px;
+  padding: 12px var(--side);
+}
+header a {
+  font-family: Merriweather, Georgia, serif;
+  font-weight: 700;
+  text-decoration: none;
+  color: #c3c7da;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+header .brand { color: #fff; font-size: 19px; justify-self: start; }
+nav { display: flex; gap: 22px; }
+nav a:hover, nav a.current { color: #fff; }
+nav a.current { box-shadow: inset 0 -3px #fff; }
+
+/* Page and footer */
+main { flex: 1; width: 100%; padding: 44px var(--side) 64px; }
+footer { background: var(--bar); color: #fff; text-align: center; font-size: 14px; padding: 14px 20px; }
+
+/* Pictures */
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px #0002;
+}
+
+/* Project cards */
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 26px; }
+.card { color: inherit; text-decoration: none; text-align: center; }
+/* Card pictures are cropped to the same shape */
+.card img { aspect-ratio: 6 / 5; object-fit: cover; margin-bottom: 10px; transition: transform .15s, box-shadow .15s; }
+.card .chart { object-fit: contain; background: #f5f5f5; }
+.card:hover img { transform: translateY(-3px); box-shadow: 0 8px 18px #0003; }
+
+/* Single project page */
+.narrow h1 { margin: 14px 0; }
+.narrow .text { margin-top: 14px; }
+.narrow h2 { margin: 26px 0 8px; }
+/* width is how much of the content area the pictures take up */
+.result-photos { display: grid; align-items: start; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; width: 90%; margin: 28px auto 0; }
+.detail-photos {gap: 22px; width: 50%; margin: 28px auto 0; }
+/* A wide picture takes the whole row */
+.wide { grid-column: 1 / -1; }
+figure { margin: 0; text-align: center; }
+figcaption { margin-top: 8px; font-size: 15px; }
+ul li {margin-bottom: 15px;}
+
+/* About page */
+/* Text on the left, photo on the right */
+.intro { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 40px; align-items: center; margin-bottom: 30px; }
+/* The photo is cropped to this shape */
+.intro img { aspect-ratio: 4 / 4; object-fit: cover; border-radius: 50%;}
+.contact { display: flex; flex-wrap: wrap; gap: 4px 24px; border: solid var(--line); border-width: 1px 0; padding: 12px 0; margin: 18px 0 0; }
+main.about h2 { margin: 0; }
+.about h1 { margin: 0 0 10px; }
+section + section { border-top: 1px solid var(--line); padding-top: 24px; margin-top: 30px; }
+section h3 { margin-top: 18px; }
+section p { margin-top: 4px; }
+.role { font-weight: 600; }
+ul { margin: 6px 0 0; padding-left: 22px; }
+
+/* Small windows: name goes above the links, both centered */
+@media (max-width: 900px) {
+  header { grid-template-columns: 1fr; justify-items: center; }
+  header .brand { justify-self: center; }
+  .intro { grid-template-columns: minmax(0, 1fr) 200px; gap: 28px; }
+}
+
+/* Phones: one column */
+@media (max-width: 600px) {
+  main { padding-top: 32px; padding-bottom: 48px; }
+  .grid, .photos, .intro { grid-template-columns: 1fr; }
+  .grid { width: 66.67%; margin: 0 auto; }
+  .intro img { order: -1; width: 200px; margin: 0 auto; }
+}
